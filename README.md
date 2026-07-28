@@ -1,3 +1,9 @@
+# ![HizSearch icon](https://hizsearch.pages.dev/favicon-32x32.png) HizSearch Steam Button - Millennium
+
+Search for any Steam game on HizSearch ([a game search engine](http://hizsearch.pages.dev/)) with just one click.
+
+---
+
 ## Manual Installation
 
 1. Install [Millennium](https://steambrew.app/) if you haven't already.
