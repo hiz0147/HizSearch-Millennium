@@ -19,3 +19,7 @@ Search for any Steam game on HizSearch ([a game search engine](http://hizsearch.
 
 > [!NOTE]
 > Unlike the browser extension/userscript versions, the Millennium plugin currently only supports the default button position (next to the Community Hub link). Configurable positions and settings are planned for a future release.
+
+## Contributors
+
+Special thanks to [spinneret](https://spinneret.pages.dev/) for porting the base code to Millennium!
