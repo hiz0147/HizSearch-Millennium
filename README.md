@@ -1,0 +1,15 @@
+## Manual Installation
+
+1. Install [Millennium](https://steambrew.app/) if you haven't already.
+2. Download the latest `hizsearch-for-millennium-*.zip` from [Releases](https://github.com/hiz0147/HizSearch-Millennium/releases).
+3. Extract the `hizsearch/` folder into your Millennium plugins directory:
+   - **Windows:** `%STEAM%/millennium/plugins/` (where `%STEAM%` is your Steam install path)
+   - **Linux:** `~/.local/share/millennium/plugins/`
+4. Enable the plugin in **Steam → Millennium → Plugins** if it isn't already.
+5. Restart Steam.
+
+> [!NOTE]
+> This plugin is currently pending review for the official [Millennium Plugin Database](https://github.com/SteamClientHomebrew/PluginDatabase). Once approved, it will be installable directly from Millennium's plugin browser.
+
+> [!NOTE]
+> Unlike the browser extension/userscript versions, the Millennium plugin currently only supports the default button position (next to the Community Hub link). Configurable positions and settings are planned for a future release.
