@@ -4,6 +4,11 @@ Search for any Steam game on HizSearch ([a game search engine](http://hizsearch.
 
 ---
 
+## Installation
+> [!NOTE]
+> This plugin is currently pending review for the official [Millennium Plugin Database](https://github.com/SteamClientHomebrew/PluginDatabase). Once approved, it will be installable directly from Millennium's plugin browser.
+
+
 ## Manual Installation
 
 1. Install [Millennium](https://steambrew.app/) if you haven't already.
@@ -15,10 +20,10 @@ Search for any Steam game on HizSearch ([a game search engine](http://hizsearch.
 5. Restart Steam.
 
 > [!NOTE]
-> This plugin is currently pending review for the official [Millennium Plugin Database](https://github.com/SteamClientHomebrew/PluginDatabase). Once approved, it will be installable directly from Millennium's plugin browser.
+> Unlike the browser extension/userscript versions, the Millennium plugin currently only supports the default button position (next to the Community Hub link).
 
-> [!NOTE]
-> Unlike the browser extension/userscript versions, the Millennium plugin currently only supports the default button position (next to the Community Hub link). Configurable positions and settings are planned for a future release.
+## Other installation methods
+https://github.com/hiz0147/HizSteamButton
 
 ## Contributors
 
