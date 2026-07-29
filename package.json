@@ -7,7 +7,8 @@
         "@steambrew/api": "^5.8.4",
         "@steambrew/client": "^5.8.4",
         "@steambrew/ttc": "^3.2.6",
-        "@steambrew/webkit": "^5.8.4"
+        "@steambrew/webkit": "^5.8.4",
+        "typescript": "~5.7.0"
     },
     "type": "module",
     "name": "hizsearch",
