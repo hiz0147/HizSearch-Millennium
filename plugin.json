@@ -4,6 +4,6 @@
   "common_name": "HizSearch",
   "description": "Adds a HizSearch button directly to Steam Store game pages.",
   "author": "HizSearch",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "useBackend": false
 }
