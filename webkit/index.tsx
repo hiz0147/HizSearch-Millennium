@@ -1,6 +1,7 @@
 export default async function WebkitMain() {
     const HIZ_URL = 'https://hizsearch.pages.dev';
     const BTN_ID = 'hizsearch-btn';
+    const APPID_ATTR = 'data-hiz-appid';
 
     function getAppId() {
         const match = window.location.pathname.match(/\/app\/(\d+)/)
@@ -8,8 +9,12 @@ export default async function WebkitMain() {
         return match ? match[1] : null;
     }
 
-    function openHiz(appId) {
-        window.location.href = `${HIZ_URL}/?q=${appId}`;
+    function hizUrl(appId: string) {
+        return `${HIZ_URL}/?q=${appId}`;
+    }
+
+    function openHiz(appId: string) {
+        window.location.href = hizUrl(appId);
     }
 
     function findTarget() {
@@ -31,10 +36,16 @@ export default async function WebkitMain() {
     }
 
     function injectButton() {
-        if (document.getElementById(BTN_ID)) return;
-
         const appId = getAppId();
         if (!appId) return;
+
+        const existing = document.getElementById(BTN_ID);
+        if (existing) {
+            // Steam can swap which app the page shows without a reload, which
+            // would otherwise strand a button pointing at the previous game.
+            if (existing.getAttribute(APPID_ATTR) === appId) return;
+            existing.remove();
+        }
 
         const target = findTarget();
         if (!target) return;
@@ -42,8 +53,11 @@ export default async function WebkitMain() {
         const btn = document.createElement('a');
         btn.id = BTN_ID;
         btn.className = 'btnv6_blue_hoverfade btn_medium';
-        btn.href = '#';
+        // A real href lets middle-click and ctrl-click open a new tab; the
+        // handler below still sends a plain left click to the same tab.
+        btn.href = hizUrl(appId);
         btn.title = 'Open in HizSearch';
+        btn.setAttribute(APPID_ATTR, appId);
         btn.style.cssText = 'display:inline-flex!important;align-items:center!important;margin-right:6px!important;';
 
         const span = document.createElement('span');
@@ -51,6 +65,7 @@ export default async function WebkitMain() {
         btn.appendChild(span);
 
         btn.addEventListener('click', (e) => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
             e.preventDefault();
             e.stopPropagation();
             openHiz(appId);
@@ -155,6 +170,7 @@ export default async function WebkitMain() {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'hizsearch-btn';
+        btn.setAttribute(APPID_ATTR, appId);
         btn.style.cssText =
             'cursor:pointer;' +
             'padding:0 21px;height:32px;' +
@@ -186,8 +202,6 @@ export default async function WebkitMain() {
 
     function cleanWishlist() {
         document.querySelectorAll('.hizsearch-btn').forEach((btn) => btn.remove());
-        document.querySelectorAll('[data-rfd-draggable-id^="WishlistItem-"][data-hiz]')
-            .forEach((row) => row.removeAttribute('data-hiz'));
     }
 
     let wishlistTimer = null;
@@ -196,9 +210,18 @@ export default async function WebkitMain() {
     function scanWishlist() {
         const rows = document.querySelectorAll('[data-rfd-draggable-id^="WishlistItem-"]');
         rows.forEach((row) => {
-            if (row.hasAttribute('data-hiz')) return;
             const appId = getWishlistAppId(row);
             if (!appId) return;
+
+            // The wishlist is virtualised: React recycles row elements and
+            // rebuilds their children. A marker on the row outlives both, so it
+            // left rows either permanently button-less or showing a button for
+            // whichever game the row held previously. Key off the button.
+            const existing = row.querySelector('.hizsearch-btn');
+            if (existing) {
+                if (existing.getAttribute(APPID_ATTR) === appId) return;
+                existing.remove();
+            }
 
             const priceLink = findActionPriceLink(row);
             const btn = buildWishlistButton(appId);
@@ -210,7 +233,6 @@ export default async function WebkitMain() {
                 if (!titleLink) return;
                 titleLink.parentElement?.insertBefore(btn, titleLink.nextSibling);
             }
-            row.setAttribute('data-hiz', '');
         });
     }
 
